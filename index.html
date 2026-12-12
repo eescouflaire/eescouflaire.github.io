@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emile Escouflaire | ePortfolio</title>
+<meta name="description" content="How I got where I am today, and where I'm going next.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#F6F1E7;
+    --paper:#FCFAF5;
+    --ink:#2B2520;
+    --soft:#6E6258;
+    --gold:#A8823C;
+    --gold-soft:#D9C59A;
+    --night:#07070C;
+    --display:"Cormorant Garamond","Times New Roman",serif;
+    --body:"Jost","Helvetica Neue",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html.lenis,html.lenis body{height:auto}
+  .lenis.lenis-smooth{scroll-behavior:auto !important}
+  body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--body);font-weight:300;font-size:19px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;height:100vh;overflow:hidden;color:var(--paper)}
+  .hero .fresco{position:absolute;inset:-2%;background:url(images/athens.jpg) center 35%/cover no-repeat;will-change:transform}
+  .hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,22,15,.10) 0%,rgba(30,22,15,.05) 40%,rgba(30,22,15,.6) 100%)}
+  .hero .fade-out{position:absolute;inset:0;background:var(--ivory);opacity:0}
+  .hero .title{position:absolute;left:0;right:0;bottom:12vh;text-align:center;padding:0 24px}
+  .hero .kicker{font-size:15px;letter-spacing:.12em;margin:0 0 12px;opacity:.9}
+  .hero h1{font-family:var(--display);font-weight:500;font-size:clamp(64px,9vw,136px);line-height:.92;margin:0;text-shadow:0 2px 40px rgba(20,14,8,.45)}
+  .hero .sub{font-family:var(--display);font-style:italic;font-size:clamp(22px,2.3vw,32px);margin:20px 0 0;text-shadow:0 1px 20px rgba(20,14,8,.6)}
+  .cue{position:absolute;left:50%;bottom:4vh;width:1px;height:48px;background:rgba(252,250,245,.7);transform:translateX(-50%)}
+  .cue::after{content:"";position:absolute;left:-3px;top:0;width:7px;height:7px;border-radius:50%;background:var(--paper);animation:drop 2.4s ease-in-out infinite}
+  @keyframes drop{0%{top:0;opacity:0}20%{opacity:1}100%{top:42px;opacity:0}}
+
+  /* ---------- Chapter rail ---------- */
+  .rail{position:fixed;left:30px;top:50%;transform:translateY(-50%);z-index:20;list-style:none;margin:0;padding:0;opacity:0;transition:opacity .5s}
+  .rail.on{opacity:1}
+  .rail li{margin:9px 0}
+  .rail a{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-size:16px;color:var(--soft);transition:color .4s}
+  .rail a::before{content:"";width:14px;height:1px;background:var(--gold-soft);transition:width .3s,background .3s}
+  .rail a span{opacity:0;transition:opacity .3s;font-style:italic;white-space:nowrap}
+  .rail a:hover span{opacity:1}
+  .rail a.active{color:var(--ink)}
+  .rail a.active::before{width:30px;background:var(--gold)}
+  .rail.dark a{color:rgba(244,238,226,.45)}
+  .rail.dark a.active{color:#F4EEE2}
+
+  /* ---------- Chapters ---------- */
+  .chapter{position:relative;padding:22vh 0}
+  .grid{width:min(1200px,100% - 200px);margin:0 auto;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:center}
+  .num{font-family:var(--display);font-size:22px;color:var(--gold);margin:0 0 8px;display:flex;align-items:center;gap:14px}
+  .num::after{content:"";height:1px;width:60px;background:var(--gold-soft)}
+  h2{font-family:var(--display);font-weight:500;font-size:clamp(46px,5vw,72px);line-height:1;margin:0 0 28px}
+  h2 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+  h2 .w>span{display:inline-block}
+  .text p{margin:0 0 16px;max-width:29em}
+  .reflection{font-family:var(--display);font-style:italic;font-size:28px;line-height:1.35;color:var(--ink);border-left:1px solid var(--gold);padding-left:22px;margin:30px 0 0 !important;max-width:22em !important}
+
+  /* image shapes */
+  .shape{position:relative;overflow:hidden;background:var(--paper)}
+  .shape img{width:100%;height:100%;object-fit:cover;will-change:transform}
+  .arch{border-radius:50% 50% 0 0/36% 36% 0 0}
+  .tondo{border-radius:50%;aspect-ratio:1}
+  .rect{border-radius:2px}
+  .ring{position:relative}
+  .ring::after{content:"";position:absolute;inset:-12px;border:1px solid var(--gold-soft);border-radius:inherit;pointer-events:none}
+  .arch.ring::after{border-radius:50% 50% 0 0/36% 36% 0 0}
+  .tondo.ring::after{border-radius:50%}
+  .plaque{display:grid;place-items:center;background:var(--paper);border:1px solid var(--gold-soft);box-shadow:0 26px 50px -30px rgba(60,40,20,.45)}
+  .plaque img{width:62%;height:auto;object-fit:contain}
+  .hexbg{position:absolute;inset:0;overflow:hidden;pointer-events:none;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 78%,transparent 100%);
+            mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 78%,transparent 100%)}
+  .hexbg img{width:100%;height:100%;object-fit:cover;opacity:.85}
+  .sectionbg{position:absolute;inset:0;overflow:hidden;pointer-events:none;mix-blend-mode:multiply;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 20%,#000 80%,transparent 100%);
+            mask-image:linear-gradient(180deg,transparent 0%,#000 20%,#000 80%,transparent 100%)}
+  .sectionbg img{width:100%;height:100%;object-fit:cover}
+  .chapter>.grid{position:relative}
+  .flight{position:absolute;left:39%;top:14%;width:clamp(200px,20vw,290px);pointer-events:none;animation:bob var(--d) ease-in-out infinite}
+  #ground .text{position:relative;z-index:1}
+  #ground .text::before{content:"";position:absolute;inset:-70px -90px;z-index:-1;pointer-events:none;
+    background:radial-gradient(ellipse at 45% 50%,rgba(246,241,231,.95) 35%,rgba(246,241,231,.7) 58%,rgba(246,241,231,0) 75%)}
+  /* justified body text, with hyphenation so the spacing stays even */
+  .text p:not(.num):not(.reflection){text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+  #turning-point .text p:not(.num){text-align-last:center}
+  .tech .copy p:not(.num):not(.reflection){text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+  #crossroads .grid{position:relative}
+  /* icons float on their own, independent of scrolling */
+  .plaque,.lineart{animation:bob var(--d,7s) ease-in-out infinite;animation-delay:var(--delay,0s)}
+  @keyframes bob{0%,100%{transform:translate(0,0) rotate(0deg)}33%{transform:translate(4px,-12px) rotate(1.2deg)}66%{transform:translate(-5px,6px) rotate(-1deg)}}
+  .stage{position:relative}
+
+  /* ---------- Tech interlude ---------- */
+  .tech{position:relative;height:330vh}
+  .tech .dawn{position:absolute;inset:0;background:#F6F1E7;opacity:0;z-index:6;pointer-events:none}
+  .tech .pin{background:transparent}
+  .tech .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+  .tech .window{position:absolute;inset:0;overflow:hidden;will-change:opacity,filter}
+  .tech .window img{width:100%;height:100%;object-fit:cover;transform:scale(1.35)}
+  .tech .shade{position:absolute;inset:0;background:linear-gradient(270deg,rgba(7,7,12,.92) 0%,rgba(7,7,12,.8) 38%,rgba(7,7,12,.2) 62%,rgba(7,7,12,0) 78%);opacity:0}
+  .tech .overture{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none;color:#F4EEE2;z-index:2}
+  .tech .overture p{font-family:var(--display);font-style:italic;font-size:clamp(40px,5vw,76px);margin:0;line-height:1.05}
+  .tech .copy{position:absolute;right:8vw;top:50%;width:min(540px,40vw);color:#F4EEE2;z-index:3;opacity:0}
+  .tech .copy .num{color:var(--gold-soft)}
+  .tech .copy h2{color:#F4EEE2}
+  .tech .copy p{margin:0 0 13px;font-size:17px;line-height:1.6}
+  .tech .copy .reflection{font-size:22px !important}
+  .tech .copy .reflection{color:var(--gold-soft);border-color:var(--gold)}
+  @keyframes float{50%{transform:translate(-14px,-22px) rotate(-3deg)}}
+
+  /* ---------- Orbit of skills ---------- */
+  .orbit-section{position:relative;padding:18vh 0 22vh}
+  .orbit-wrap{grid-column:5/13;justify-self:center;position:relative;width:min(720px,52vw);aspect-ratio:1}
+  .sun{position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+       background:radial-gradient(circle at 35% 35%,#F3D9A6 0%,#E3A35C 28%,#B5503A 55%,#3E5F8A 100%);filter:blur(18px);opacity:.9;animation:breathe 7s ease-in-out infinite}
+  @keyframes breathe{50%{transform:translate(-50%,-50%) scale(1.06)}}
+  .me{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--display);font-style:italic;font-size:30px;color:var(--paper);text-shadow:0 1px 14px rgba(60,30,10,.5)}
+  .orb{position:absolute;left:50%;top:50%;border:1px solid var(--gold-soft);border-radius:50%;transform:translate(-50%,-50%)}
+  .ring-names{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+  .ring-names text{font-family:var(--display);font-style:italic;font-weight:600;font-size:30px;letter-spacing:.04em;paint-order:stroke;stroke:#F6F1E7;stroke-width:10px;stroke-linejoin:round}
+  .orb .spin{position:absolute;inset:0;animation:spin var(--t) linear infinite}
+  .orbit-wrap:hover .spin,.orbit-wrap:hover .upright{animation-play-state:paused}
+  .arm{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(var(--a))}
+  .planet{position:absolute;left:var(--r);top:0;transform:rotate(calc(-1 * var(--a)))}
+  .upright{animation:spin var(--t) linear infinite reverse}
+  .body{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;white-space:nowrap}
+  .dot{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 5px rgba(246,241,231,1),0 0 22px 6px var(--c)}
+  .label{font-family:var(--display);font-size:22px;line-height:1.1;background:rgba(246,241,231,.9);padding:2px 9px;border-radius:4px}
+  .label small{display:block;font-family:var(--body);font-size:12.5px;color:var(--soft);text-align:center;letter-spacing:.02em}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .legend{list-style:none;padding:0;margin:26px 0 0;font-size:16px}
+  .legend li{display:flex;align-items:center;gap:12px;margin:8px 0}
+  .legend i{width:14px;height:14px;border-radius:50%;display:inline-block;background:var(--c);box-shadow:0 0 12px 2px var(--c)}
+  .legend span{color:var(--soft);font-size:14px}
+
+  /* ---------- Footer ---------- */
+  footer{text-align:center;padding:14vh 24px 10vh;background:var(--paper);border-top:1px solid var(--gold-soft)}
+  footer .tbc{font-family:var(--display);font-style:italic;font-size:clamp(36px,4vw,54px);margin:0 0 8px}
+  footer .next{color:var(--soft);margin:0 0 36px}
+  footer nav{display:flex;justify-content:center;gap:40px}
+  footer nav a{text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:2px}
+
+  @media (prefers-reduced-motion:reduce){
+    .cue::after,.sun,.orb .spin,.upright,.plaque,.lineart,.flight{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="fresco" aria-hidden="true"></div>
+  <div class="veil" aria-hidden="true"></div>
+  <div class="title">
+    <h1>Emile Escouflaire</h1>
+    <p class="sub">How I got where I am today, and where I'm going next</p>
+  </div>
+  <div class="cue" aria-hidden="true"></div>
+  <div class="fade-out" aria-hidden="true"></div>
+</header>
+
+<ol class="rail" aria-label="Chapters">
+  <li><a href="#about">I <span>About me</span></a></li>
+  <li><a href="#crossroads">II <span>Business meets tech</span></a></li>
+  <li><a href="#elsewhere">III <span>The call of elsewhere</span></a></li>
+  <li><a href="#turning-point">IV <span>The turning point</span></a></li>
+  <li><a href="#ground">V <span>On the ground</span></a></li>
+  <li><a href="#project">VI <span>My favourite project</span></a></li>
+  <li><a href="#next">VII <span>Next stop</span></a></li>
+  <li><a href="#world">VIII <span>My part</span></a></li>
+  <li><a href="#tech">IX <span>The other half</span></a></li>
+  <li><a href="#orbit">X <span>My orbit</span></a></li>
+</ol>
+
+<main>
+
+<!-- I -->
+<section class="chapter" id="about">
+  <div class="grid">
+    <div class="text" style="grid-column:2/7">
+      <p class="num">I</p>
+      <h2>About me</h2>
+      <p class="rise">I'm Emile, 21, a Belgian student in Business Engineering at the Louvain School of Management, combined with the CEMS Master in International Management.</p>
+      <p class="rise">I've always loved science and mathematics, and that satisfying moment when a complex problem finally makes sense.</p>
+      <p class="rise">Half Flemish, I grew up between French and Dutch, and later made English my third language.</p>
+    </div>
+    <div class="stage" style="grid-column:8/12">
+      <div class="shape arch ring reveal" data-speed="-6" style="height:560px">
+        <img src="images/emile.jpg" alt="Portrait of Emile Escouflaire" data-zoom style="object-position:50% 20%">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- II -->
+<section class="chapter" id="crossroads">
+  <div class="hexbg" aria-hidden="true"><img src="images/hex.png" alt=""></div>
+  <div class="grid">
+    <div class="stage" style="grid-column:2/7">
+      <div class="plaque" style="--d:8s;--delay:-1s;width:360px;height:150px;margin:0 auto">
+        <img src="images/uclouvain.png" alt="UCLouvain" style="width:78%">
+      </div>
+    </div>
+    <div class="text" style="grid-column:8/12">
+      <p class="num">II</p>
+      <h2>Where business meets tech</h2>
+      <p class="rise">At the end of secondary school, I knew I wanted studies combining technology, science and business. I hesitated between civil engineering and business engineering.</p>
+      <p class="rise">Civil engineering felt too mechanical for me, and I wanted something closer to business. So I chose Business Engineering.</p>
+      <p class="rise">It turned out to be one of the best decisions I've made. I loved my bachelor, finished it magna cum laude, and I truly feel this is the path I was meant to take.</p>
+    </div>
+  </div>
+</section>
+
+<!-- III -->
+<section class="chapter" id="elsewhere">
+  <div class="sectionbg" aria-hidden="true" style="opacity:.55"><img src="images/bg-sky.jpg" alt=""></div>
+  <div class="grid">
+  <svg class="flight" viewBox="0 0 600 220" aria-hidden="true" style="--d:9s">
+    <path d="M40 180 C 120 120, 190 150, 230 170 C 270 190, 300 150, 270 125 C 240 100, 200 150, 260 160 C 360 178, 430 120, 500 70" fill="none" stroke="#2B2520" stroke-width="3" stroke-dasharray="9 9" stroke-linecap="round" opacity=".55"/>
+    <g transform="translate(40 180)" fill="#2B2520" opacity=".75"><path d="M0-34c-10 0-17 8-17 17 0 13 17 30 17 30s17-17 17-30c0-9-7-17-17-17zm0 23a6 6 0 1 1 0-12 6 6 0 0 1 0 12z"/></g>
+    <g transform="translate(520 56) rotate(52)" fill="#2B2520" opacity=".85">
+      <path d="M0-30c3 0 5 4 5 9v14l26 14v6L5 4v14l7 6v4L0 25l-12 3v-4l7-6V4l-26 9V7L-5-7v-14c0-5 2-9 5-9z"/>
+    </g>
+  </svg>
+    <div class="text" style="grid-column:2/7">
+      <p class="num">III</p>
+      <h2>The call of elsewhere</h2>
+      <p class="rise">I also chose Business Engineering because it opens doors abroad. But during my bachelor, I felt I wasn't getting enough of that international side.</p>
+      <p class="rise">So I took the initiative to leave on my own during my holidays, for long stays: an exchange programme with the Lions Club in Minnesota, then England. A way to improve my English, discover new cultures, and learn to manage by myself.</p>
+      <p class="rise">That taste for the international led me to apply to CEMS, an international master I was selected for.</p>
+    </div>
+    <div class="stage" style="grid-column:8/13;height:640px">
+      <div class="shape arch reveal" data-speed="-5" style="position:absolute;right:0;top:0;width:400px;height:600px">
+        <img src="images/cems-crowd.jpg" alt="CEMS students waving under the CEMS flag" data-zoom>
+      </div>
+      <div class="plaque" data-speed="12" style="--d:6.5s;--delay:-2.6s;position:absolute;left:0;bottom:30px;width:210px;height:96px">
+        <img src="images/cems.png" alt="CEMS" style="width:78%">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IV : centered, logos floating on the sides -->
+<section class="chapter" id="turning-point" style="padding:26vh 0">
+  <div class="sectionbg" aria-hidden="true" style="opacity:.8"><img src="images/bg-waves.jpg" alt=""></div>
+  <div class="plaque tondo" data-speed="18" style="--d:9s;--delay:-3.9s;position:absolute;left:10vw;top:24vh;width:190px">
+    <img src="images/bain.png" alt="Bain &amp; Company" style="width:58%">
+  </div>
+  <div class="plaque tondo" data-speed="-14" style="--d:7.5s;--delay:-5.2s;position:absolute;right:10vw;bottom:14vh;width:220px">
+    <img src="images/bcg.png" alt="Boston Consulting Group">
+  </div>
+  <div class="plaque tondo" style="--d:8.2s;--delay:-2s;position:absolute;left:19vw;bottom:16vh;width:130px">
+    <img src="images/pantheon.png" alt="A Greek temple, for Athens" style="width:56%">
+  </div>
+  <div class="plaque tondo" style="--d:6.8s;--delay:-4.4s;position:absolute;right:19vw;top:20vh;width:130px">
+    <img src="images/eiffel.png" alt="The Eiffel Tower, for Paris" style="width:78%">
+  </div>
+  <div class="grid">
+    <div class="text" style="grid-column:4/10;text-align:center">
+      <p class="num" style="justify-content:center">IV</p>
+      <h2>The turning point</h2>
+      <p class="rise" style="margin-inline:auto">In my third year came the questions everyone faces: which master, which specialisation, what do I want to do later? I applied to the case weekends of Bain in Athens and BCG in Paris, and was lucky enough to be selected.</p>
+      <p class="rise" style="margin-inline:auto">Two incredible weekends, where I discovered strategy consulting: working alongside experts, across many industries, constantly stimulated, with a different problem every day and a lot of travel.</p>
+      <p class="rise" style="margin-inline:auto">I met fascinating people there, and I knew this was the environment I wanted to grow in.</p>
+    </div>
+  </div>
+</section>
+
+<!-- V -->
+<section class="chapter" id="ground">
+  <div class="sectionbg" aria-hidden="true" style="opacity:.2"><img src="images/bg-molecules.jpg" alt=""></div>
+  <div class="grid">
+    <div class="stage" style="grid-column:2/6">
+      <div style="position:relative;height:420px">
+        <div class="plaque tondo" style="--d:8s;--delay:-6.5s;position:absolute;left:0;top:0;width:280px">
+          <img src="images/avery-dennison.png" alt="Avery Dennison">
+        </div>
+        <div class="plaque tondo" style="--d:7s;--delay:-2.5s;position:absolute;right:0;bottom:0;width:160px">
+          <img src="images/factory.png" alt="A factory" style="width:54%">
+        </div>
+      </div>
+    </div>
+    <div class="text" style="grid-column:7/12">
+      <p class="num">V</p>
+      <h2>On the ground</h2>
+      <p class="rise">Before starting my master, I didn't want to go further without concrete experience. I also wanted to discover industry, the world we had been talking about for three years in our studies. So I joined the supply chain department of Avery Dennison, a field that interests me a lot.</p>
+      <p class="rise">No project was waiting for me: it was up to me to find one. I asked questions, met different teams, and looked for where I could have an impact. I spotted something to optimise, pitched it to my manager, built the solver, and presented it to the management committee, who put it in place, for around €150k of cost savings.</p>
+      <p class="rise">I loved the autonomy and the problem solving, and seeing that after just three years of bachelor, you can already have a real impact on a company.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VI -->
+<section class="chapter" id="project">
+  <div class="sectionbg" aria-hidden="true" style="opacity:.75"><img src="images/bg-blobs.jpg" alt=""></div>
+  <div class="grid">
+    <div class="text" style="grid-column:2/8">
+      <p class="num">VI</p>
+      <h2>My favourite project</h2>
+      <p class="rise">A very recent one. In Business Analytics, a CEMS course, my group worked for the Belgian Red Cross: could telling blood donors where their blood went make them come back?</p>
+      <p class="rise">Instead of maximising profit, cutting costs or growing revenue, we worked on something that could help save lives. A real change from what I was used to, and incredibly rewarding.</p>
+      <p class="reflection rise">Strategy consulting won't always look like this. But it showed me how stimulating real human impact feels, and it made me think about what I want for the future.</p>
+    </div>
+    <div class="stage" style="grid-column:9/12">
+      <div class="plaque tondo" data-speed="-10" style="--d:6s;--delay:-7.8s;width:260px;margin-left:auto">
+        <img src="images/red-cross.png" alt="Belgian Red Cross" style="width:80%">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VII -->
+<section class="chapter" id="next">
+  <div class="sectionbg" aria-hidden="true" style="opacity:.9"><img src="images/bg-chevrons.jpg" alt=""></div>
+  <div class="grid">
+    <div class="stage" style="grid-column:2/7">
+      <div class="plaque" data-speed="-10" style="--d:9.5s;--delay:-9.1s;width:320px;height:160px;margin:0 auto">
+        <img src="images/roland-berger.png" alt="Roland Berger" style="width:72%">
+      </div>
+    </div>
+    <div class="text" style="grid-column:8/12">
+      <p class="num">VII</p>
+      <h2>Next stop</h2>
+      <p class="rise">Today, I'm looking for a strategy consulting internship for spring 2027.</p>
+      <p class="rise">I'm especially drawn to Roland Berger, where I'm currently interviewing. It's a strategy consulting firm, like Bain and BCG, but smaller and more human-sized.</p>
+      <p class="rise">That appeals to me a lot: to me, the human side matters as much as the work itself.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VIII -->
+<section class="chapter" id="world">
+  <div class="sectionbg" aria-hidden="true" style="opacity:.45"><img src="images/bg-green.jpg" alt="" style="object-position:50% 90%"></div>
+  <div class="grid">
+    <div class="text" style="grid-column:2/7">
+      <p class="num">VIII</p>
+      <h2>My part for the world</h2>
+      <p class="rise">Beyond my studies, which matter a lot to me, I also try to leave a mark on the world.</p>
+      <p class="rise">As a scout leader, I'm part of a zero-waste scout unit. It's a great way to raise awareness among the youngest, and to pass on my own experience to them.</p>
+      <p class="rise">As you've probably understood by now, sustainability matters to me, which is why I also joined the CSR team of the CEMS Club Belgium.</p>
+      <p class="reflection rise">Small actions, as a leader and as a student. Small as they are, they can make a difference.</p>
+    </div>
+    <div class="stage" style="grid-column:8/13;height:620px">
+      <div class="shape rect reveal" data-speed="-4" style="position:absolute;right:-40px;top:40px;width:calc(100% + 40px);height:440px">
+        <img src="images/cems-club.jpg" alt="The CEMS Club Belgium gathered around its flag" data-zoom>
+      </div>
+      <div class="plaque tondo" data-speed="14" style="--d:7s;--delay:-10.4s;position:absolute;left:-40px;bottom:0;width:170px">
+        <img src="images/scouts.png" alt="Scout fleur-de-lis" style="width:40%">
+      </div>
+      <div class="plaque tondo" data-speed="22" style="--d:8s;--delay:-11.7s;position:absolute;right:30px;top:-30px;width:120px">
+        <img src="images/earth.png" alt="Earth with a sprout" style="width:60%">
+      </div>
+      <div class="plaque tondo" data-speed="8" style="--d:6.8s;--delay:-13.0s;position:absolute;left:190px;bottom:20px;width:110px">
+        <img src="images/cems-club-logo.png" alt="CEMS Club Belgium" style="width:80%">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IX : context change -->
+<section class="tech" id="tech">
+  <div class="pin">
+    <div class="window"><img src="images/ai-chip.jpg" alt="A glowing AI chip with circuits spreading out"></div>
+    <div class="shade"></div>
+    <div class="dawn" aria-hidden="true"></div>
+    <div class="copy">
+      <p class="num">IX</p>
+      <h2>Now, the other half.</h2>
+      <p>So far, I've talked a lot about business. But technology has always fascinated me, and AI even more: its ethical questions, and how hard it is for companies and people to actually adopt it. These are topics I'm very comfortable with, and want to work on.</p>
+      <p>I see my career in the long term. Strategy consulting is what I want to do, and it also lets me work on tech topics if I choose to, opening a door to the world I'd like to join later.</p>
+      <p>In the long run, I'd love to join an AI scale-up like Mistral, right at the heart of today's AI wave. The people they hire have often worked at BCG, Bain or Roland Berger first.</p>
+      <p class="reflection">Case in point: I built this website with Claude. It has become surprisingly easy, yet most people still don't know they can.</p>
+    </div>
+  </div>
+</section>
+
+<!-- X : orbit of skills -->
+<section class="orbit-section" id="orbit">
+  <div class="grid">
+    <div class="text" style="grid-column:1/5">
+      <p class="num">X</p>
+      <h2>My orbit</h2>
+      <p class="rise">What I carry with me, so far.</p>
+      <ul class="legend rise">
+        <li><i style="--c:#3E5F8A"></i>Hard skills</li>
+        <li><i style="--c:#B8862B"></i>Languages</li>
+        <li><i style="--c:#9E3B2A"></i>Soft skills</li>
+      </ul>
+    </div>
+    <div class="orbit-wrap" id="orbitWrap">
+      <div class="sun" aria-hidden="true"></div>
+      <div class="me">Emile</div>
+      <!-- orbits are generated by the script below -->
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p class="tbc">To be continued</p>
+  <p class="next">Next chapter: my internship, and later my master thesis.</p>
+  <nav>
+    <a href="https://www.linkedin.com/in/emile-escouflaire">LinkedIn</a>
+    <a href="mailto:emile.escouflaire@gmail.com">Email</a>
+    <a href="#top" data-top>Back to the top</a>
+  </nav>
+</footer>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script>
+(function(){
+  /* ----- Orbit of skills ----- */
+  var orbits = [
+    {r:30, t:'70s',  c:'#3E5F8A', name:'Hard skills', items:['Python','R','SQL','Tableau','Excel']},
+    {r:40, t:'95s',  c:'#B8862B', name:'Languages',   items:['French','Dutch','English']},
+    {r:50, t:'130s', c:'#9E3B2A', name:'Soft skills', items:['Problem solving','Leadership','Communication','Team spirit','Organisation']}
+  ];
+  var NS = 'http://www.w3.org/2000/svg';
+  var uid = 0;
+  /* one ring: planets turning around, labels kept upright */
+  function addRing(wrap, o, r, offset){
+    var orb = document.createElement('div');
+    orb.className = 'orb';
+    orb.style.width = orb.style.height = (r * 2) + '%';
+    orb.style.setProperty('--t', o.t);
+    orb.style.setProperty('--c', o.c + '99');
+    var spin = document.createElement('div'); spin.className = 'spin';
+    o.items.forEach(function(name, i){
+      var a = (360 / o.items.length) * i + offset;
+      var arm = document.createElement('div'); arm.className = 'arm'; arm.style.setProperty('--a', a + 'deg');
+      var p = document.createElement('div'); p.className = 'planet'; p.style.setProperty('--a', a + 'deg');
+      p.style.setProperty('--r', 'calc(var(--w) * ' + (r / 100) + ')');
+      var up = document.createElement('div'); up.className = 'upright'; up.style.setProperty('--t', o.t);
+      up.innerHTML = '<div class="body" style="--c:' + o.c + '"><span class="dot"></span><span class="label">' + name + '</span></div>';
+      p.appendChild(up); arm.appendChild(p); spin.appendChild(arm);
+    });
+    orb.appendChild(spin); wrap.appendChild(orb);
+  }
+  /* the ring's name, written along it */
+  function addRingName(svg, o, r, offset){
+    var id = 'ringpath' + (uid++), rr = r * 10 - 40;
+    var path = document.createElementNS(NS, 'path');
+    path.setAttribute('id', id); path.setAttribute('fill', 'none');
+    path.setAttribute('d', 'M ' + (500 - rr) + ' 500 A ' + rr + ' ' + rr + ' 0 1 1 ' + (500 + rr) + ' 500 A ' + rr + ' ' + rr + ' 0 1 1 ' + (500 - rr) + ' 500');
+    var text = document.createElementNS(NS, 'text'); text.setAttribute('fill', o.c);
+    var tp = document.createElementNS(NS, 'textPath');
+    tp.setAttributeNS('http://www.w3.org/1999/xlink', 'href', '#' + id); tp.setAttribute('href', '#' + id);
+    tp.setAttribute('startOffset', offset); tp.setAttribute('text-anchor', 'middle');
+    tp.textContent = o.name;
+    text.appendChild(tp); svg.appendChild(path); svg.appendChild(text);
+  }
+  function newSvg(){
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'ring-names'); svg.setAttribute('viewBox', '0 0 1000 1000'); svg.setAttribute('aria-hidden', 'true');
+    return svg;
+  }
+
+  var wrap = document.getElementById('orbitWrap');
+  var wraps = [wrap];
+  orbits.forEach(function(o, k){ addRing(wrap, o, o.r, [10, 70, 45][k]); });
+  function sizeOrbit(){ wraps.forEach(function(w){ w.style.setProperty('--w', w.offsetWidth + 'px'); }); }
+  sizeOrbit(); window.addEventListener('resize', sizeOrbit);
+
+  /* ----- Chapter rail ----- */
+  var rail = document.querySelector('.rail');
+  var links = rail.querySelectorAll('a');
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !window.gsap) {
+    document.querySelector('.tech .shade').style.opacity = 1;
+    document.querySelector('.tech .copy').style.opacity = 1;
+    document.querySelector('.tech').style.height = '100vh';
+    document.querySelector('.tech').style.background = 'var(--night)';
+    rail.classList.add('on');
+    return;
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* Smooth scrolling */
+  var lenis = new Lenis({ lerp: 0.085 });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
+  gsap.ticker.lagSmoothing(0);
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var href = a.getAttribute('href');
+      if (href === '#top') { lenis.scrollTo(0, { duration: 1.6 }); return; }
+      if (href === '#tech') {
+        var t = document.getElementById('tech');
+        /* land where the text is fully shown, not on the black start */
+        lenis.scrollTo(t.offsetTop + (t.offsetHeight - window.innerHeight) * 0.4, { duration: 1.6 }); return;
+      }
+      lenis.scrollTo(href, { duration: 1.6 });
+    });
+  });
+
+  /* Hero: the fresco zooms in, the title drifts away, then the page fades to ivory */
+  var hero = gsap.timeline({ scrollTrigger:{ trigger:'.hero', start:'top top', end:'+=110%', scrub:true, pin:true } });
+  hero.to('.hero .fresco', { scale:1.45, ease:'none' }, 0)
+      .to('.hero .title', { y:-140, opacity:0, ease:'none' }, 0)
+      .to('.hero .cue', { opacity:0, duration:.2 }, 0)
+      .to('.hero .fade-out', { opacity:1, ease:'none', duration:.45 }, .55);
+
+  /* Headings: words rise from behind a mask */
+  document.querySelectorAll('h2').forEach(function(h){
+    h.innerHTML = h.textContent.trim().split(/\s+/).map(function(w){ return '<span class="w"><span>' + w + '</span></span>'; }).join(' ');
+    if (h.closest('.tech')) return;
+    gsap.from(h.querySelectorAll('.w > span'), { yPercent:110, duration:1.1, ease:'power4.out', stagger:.07,
+      scrollTrigger:{ trigger:h, start:'top 85%' } });
+  });
+  gsap.utils.toArray('.num').forEach(function(n){
+    if (n.closest('.tech')) return;
+    gsap.from(n, { opacity:0, x:-20, duration:1, ease:'power3.out', scrollTrigger:{ trigger:n, start:'top 88%' } });
+  });
+  gsap.utils.toArray('.rise').forEach(function(p){
+    gsap.from(p, { opacity:0, y:36, duration:1.2, ease:'power3.out', scrollTrigger:{ trigger:p, start:'top 90%' } });
+  });
+
+  /* Images: unveil from the bottom, zoom out slowly, drift at their own speed */
+  gsap.utils.toArray('.reveal').forEach(function(el){
+    gsap.fromTo(el, { clipPath:'inset(100% 0% 0% 0%)' }, { clipPath:'inset(0% 0% 0% 0%)', ease:'power2.out',
+      scrollTrigger:{ trigger:el, start:'top 95%', end:'top 45%', scrub:true } });
+  });
+  gsap.utils.toArray('[data-zoom]').forEach(function(img){
+    gsap.fromTo(img, { scale:1.35 }, { scale:1, ease:'none',
+      scrollTrigger:{ trigger:img.parentNode, start:'top bottom', end:'bottom top', scrub:true } });
+  });
+  gsap.utils.toArray('[data-speed]').filter(function(el){ return !el.matches('.plaque,.lineart'); }).forEach(function(el){
+    var s = parseFloat(el.dataset.speed);
+    gsap.fromTo(el, { y: s * 12 }, { y: -s * 12, ease:'none',
+      scrollTrigger:{ trigger:el, start:'top bottom', end:'bottom top', scrub:true } });
+  });
+
+  gsap.utils.toArray('.sectionbg').forEach(function(bg){
+    gsap.fromTo(bg.firstElementChild, { scale:1.2, yPercent:-5 }, { scale:1, yPercent:5, ease:'none',
+      scrollTrigger:{ trigger:bg.parentNode, start:'top bottom', end:'bottom top', scrub:true } });
+  });
+  gsap.fromTo('.hexbg img', { scale:1.25, yPercent:-6 }, { scale:1, yPercent:6, ease:'none',
+    scrollTrigger:{ trigger:'#crossroads', start:'top bottom', end:'bottom top', scrub:true } });
+
+  /* VIII: the page falls into the night, the window opens onto the image */
+  gsap.to('#world .grid', { opacity:0, y:-60, ease:'none',
+    scrollTrigger:{ trigger:'.tech', start:'top 85%', end:'top 35%', scrub:true } });
+  /* background colour follows the scroll position: ivory, night during VIII, ivory again */
+  var techEl = document.querySelector('.tech'), mix = gsap.utils.interpolate('#F6F1E7', '#07070C');
+  function paintBg(){
+    var h = window.innerHeight, r = techEl.getBoundingClientRect();
+    var p = r.bottom <= h + 1 ? 0 : gsap.utils.clamp(0, 1, (h * .45 - r.top) / (h * .45));
+    document.body.style.backgroundColor = mix(p);
+  }
+  ScrollTrigger.create({ start:0, end:'max', onUpdate:paintBg, onRefresh:paintBg });
+
+  var tech = gsap.timeline({ scrollTrigger:{ trigger:'.tech', start:'top top', end:'bottom bottom', scrub:1 } });
+  gsap.set('.tech .window', { opacity:0, filter:'blur(40px)' });
+  gsap.set('.tech .copy', { yPercent:-50 });
+  tech.to('.tech .window', { opacity:1, filter:'blur(0px)', duration:.22, ease:'power1.out' }, 0)
+      .to('.tech .window img', { scale:1, duration:.3, ease:'power2.out' }, 0)
+      .to('.tech .shade', { opacity:1, duration:.12 }, .08)
+      .fromTo('.tech .copy', { opacity:0, y:40, filter:'blur(10px)' }, { opacity:1, y:0, filter:'blur(0px)', duration:.14 }, .1)
+      .from('.tech .copy p', { opacity:0, y:24, stagger:.035, duration:.1 }, .16)
+      .to('.tech .window img', { scale:1.12, duration:.35, ease:'none' }, .3)
+      .to({}, { duration:.08 })
+      /* way out: everything dissolves into a blur, then the light comes back */
+      .to('.tech .copy', { opacity:0, y:-30, filter:'blur(12px)', duration:.14, ease:'power1.in' }, '>')
+      .to('.tech .shade', { opacity:.4, duration:.2 }, '<')
+      .to('.tech .window', { filter:'blur(30px)', duration:.26, ease:'power1.in' }, '<')
+      .to('.tech .window img', { scale:1.3, duration:.3, ease:'none' }, '<')
+      .to('.tech .dawn', { opacity:1, duration:.2, ease:'power1.inOut' }, '>-0.1');
+
+  /* X: the orbit swings into place */
+  gsap.fromTo('#orbitWrap', { rotate:-35, scale:.8, opacity:0 }, { rotate:0, scale:1, opacity:1, ease:'none',
+    scrollTrigger:{ trigger:'#orbit', start:'top 85%', end:'top 15%', scrub:true } });
+
+  /* Rail */
+  var ids = Array.prototype.map.call(links, function(a){ return a.getAttribute('href').slice(1); });
+  ScrollTrigger.create({ start:0, end:'max', onUpdate:function(){
+    var h = window.innerHeight, current = null;
+    ids.forEach(function(id){ if (document.getElementById(id).getBoundingClientRect().top < h * .5) current = id; });
+    links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+    rail.classList.toggle('on', current !== null);
+    rail.classList.toggle('dark', current === 'tech' && parseFloat(getComputedStyle(document.querySelector('.tech .dawn')).opacity) < .5);
+  }});
+})();
+</script>
+</body>
+</html>
